@@ -1,0 +1,6 @@
+# Database migration and modernisation
+Inventory engine versions, database sizes, recovery models, jobs, linked servers, cross-database dependencies, authentication and peak transaction rates. Select target only after compatibility and performance assessment. Azure SQL Database is not a drop-in replacement for every SQL Server workload.
+
+For an eligible database, choose a supported migration mechanism after checking source/target versions and downtime constraints. Rehearse with representative data in an isolated target. Establish baseline row counts, business totals, query latency and reconciliation queries. Configure target identity and private connectivity before moving data. A BACPAC is a logical export/import, not continuous replication or a substitute for a consistent backup. For low-downtime requirements evaluate supported online migration paths and target alternatives.
+
+At cutover quiesce writes where required, record source watermark, complete final synchronisation, reconcile data and switch application configuration. Verify transactions with the owner. If rollback is needed after target writes, assess reverse synchronisation or data reconciliation before reopening the source. Never assume DNS reversal alone preserves data.
