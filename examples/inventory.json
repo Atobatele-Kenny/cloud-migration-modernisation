@@ -1,0 +1,39 @@
+{
+  "capacity": 4,
+  "workloads": [
+    {
+      "name": "database",
+      "effort": 3,
+      "strategy": "replatform"
+    },
+    {
+      "name": "api",
+      "dependencies": [
+        "database"
+      ],
+      "effort": 2
+    },
+    {
+      "name": "web",
+      "dependencies": [
+        "api"
+      ],
+      "effort": 1
+    },
+    {
+      "name": "reporting",
+      "effort": 1
+    },
+    {
+      "name": "legacy",
+      "ready": false,
+      "strategy": "refactor"
+    },
+    {
+      "name": "integration",
+      "dependencies": [
+        "legacy"
+      ]
+    }
+  ]
+}
