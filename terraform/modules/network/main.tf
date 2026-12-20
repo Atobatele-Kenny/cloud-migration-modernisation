@@ -109,3 +109,5 @@ output "spoke_id" { value = azurerm_virtual_network.spoke.id }
 output "endpoint_subnet_id" { value = azurerm_subnet.endpoint.id }
 output "workload_subnet_id" { value = azurerm_subnet.app.id }
 output "gateway_public_ip" { value = try(azurerm_public_ip.gateway[0].ip_address, null) }
+
+output "gateway_id" { value = try(azurerm_virtual_network_gateway.vpn[0].id, null) }
