@@ -1,0 +1,6 @@
+risk,impact,owner,mitigation,acceptance_evidence
+Overlapping address spaces,Hybrid routing failure,Network lead,Readdress or approved translation design,Effective routes and bidirectional tests
+Unsupported SQL features,Application outage,Data lead,Compatibility assessment and rehearsal,Approved compatibility report
+Replication lag,Data loss,Data lead,Monitor lag and enforce cutover threshold,Timestamped replication evidence
+Excessive privileges,Unauthorised changes,Security lead,Scoped roles and access reviews,Role assignment export
+Unrecoverable cutover,Extended outage,Service owner,Restore rehearsal and rollback decision point,Measured recovery report
