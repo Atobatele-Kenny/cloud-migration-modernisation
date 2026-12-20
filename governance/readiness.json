@@ -1,0 +1,14 @@
+{
+  "workload": "db",
+  "gates": {
+    "inventory_verified": true,
+    "dependencies_verified": true,
+    "landing_zone_approved": true,
+    "network_tested": false,
+    "identity_tested": false,
+    "backup_restore_tested": false,
+    "replication_rehearsed": false,
+    "rollback_approved": false,
+    "owner_approved": false
+  }
+}
