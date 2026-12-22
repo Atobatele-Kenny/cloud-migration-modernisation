@@ -35,6 +35,22 @@ I use a temporary hybrid topology to permit dependency validation and phased cut
 
 The database target uses private connectivity and Entra-only administration. Database-level permissions for application identities are a separate migration task. Subscription activity logs and an audit Reader role establish a management-plane baseline, not comprehensive security monitoring. The sample location policy audits rather than denies, allowing teams to assess existing compliance before enforcing controls.
 
+## Platform governance and deployment controls
+
+The independent [landing zone root](landing-zone/README.md) models management groups and subscription placement. The workload root remains a single-subscription lab slice; the two roots are deliberately not automatically applied together. A multi-subscription hub/spoke deployment requires provider aliases, cross-subscription permissions and separate state ownership.
+
+Optional [egress inspection and hybrid DNS](runbooks/inspection-and-dns.md) add Azure Firewall, a default route and an inbound Private DNS Resolver. The application VM is optional, uses a private NIC and system-assigned identity. Database diagnostics complement subscription activity logging. Neither the firewall nor the diagnostic settings constitute comprehensive security coverage.
+
+The manually invoked [OIDC plan workflow](.github/workflows/plan.yml) requires an externally configured protected environment, federated identity and remote state. It checks selected plan properties without applying changes. See [deployment design](automation/deployment-design.md) and [recovery validation](runbooks/recovery-validation.md).
+
+## Integrated migration assessment
+
+```bash
+python3.12 -m planner.assessment discovery/inventory.csv examples/evidence.json --capacity 4
+```
+
+The assessment joins reviewed evidence to inventory records, then schedules only eligible workloads. Missing evidence blocks a workload and unresolved dependencies block its consumers. Example evidence is synthetic, not proof of operational readiness.
+
 ## Offline validation
 
 Requires Python 3.10+ and Terraform 1.6+. No cloud credentials are needed for the following checks.
@@ -44,6 +60,8 @@ python3.12 -m unittest discover -s tests -v
 python3.12 -m planner examples/inventory.json
 terraform -chdir=terraform init -backend=false
 terraform -chdir=terraform validate
+terraform -chdir=landing-zone init -backend=false
+terraform -chdir=landing-zone validate
 terraform fmt -recursive -check
 ```
 
@@ -53,7 +71,7 @@ The wave planner uses a deterministic greedy heuristic and explicit effort budge
 
 The Terraform root is an illustrative foundation, not a complete CAF enterprise landing zone. Existing management groups, subscription placement, deployment identity, secure remote state, approved address space and globally unique names are prerequisites. The optional VPN requires peer configuration and securely supplied credentials. Terraform state may contain the shared key. The root creates billable resources if applied. No apply is included in CI.
 
-The application VM, replication services, firewall, DNS resolver, workload-level audit, database permissions and actual cutover are not implemented. AWS connectivity is a possible external peer pattern, not a tested integration. Migration runbooks describe execution and evidence requirements; they do not claim a completed migration. All examples are synthetic. Live deployment and recovery results have not been established.
+Replication services, application installation, comprehensive workload audit, database permissions and actual cutover are not implemented. Optional compute, egress firewall and inbound DNS resolver are implemented as untested infrastructure definitions. AWS connectivity is a possible external peer pattern, not a tested integration. Migration runbooks describe execution and evidence requirements; they do not claim a completed migration. All examples are synthetic. Live deployment and recovery results have not been established.
 
 ## References
 
