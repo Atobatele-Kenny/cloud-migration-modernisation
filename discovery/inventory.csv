@@ -1,5 +1,5 @@
-id,owner,source,os,dependency,disposition,criticality,rpo_minutes,rto_minutes
-db,Data team,datacentre,Windows Server,,replatform,high,15,240
-api,Application team,datacentre,Linux,db,rehost,high,15,240
-web,Application team,datacentre,Linux,api,rehost,medium,60,240
-files,Operations,datacentre,Windows Server,,replatform,medium,60,480
+id,owner,source,os,dependency,disposition,criticality,rpo_minutes,rto_minutes,effort
+db,Data team,datacentre,Windows Server,,replatform,high,15,240,3
+api,Application team,datacentre,Linux,db,rehost,high,15,240,1
+web,Application team,datacentre,Linux,api,rehost,medium,60,240,1
+files,Operations,datacentre,Windows Server,,replatform,medium,60,480,1
