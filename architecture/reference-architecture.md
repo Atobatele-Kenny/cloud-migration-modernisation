@@ -16,12 +16,12 @@ flowchart LR
  VM --> LAW[Log Analytics]
  SQL --> LAW
 ```
-The hub and spoke use non-overlapping ranges. Gateway transit permits the spoke to use the hub gateway when enabled. Peering alone is not a transit router. Production internet egress and inspection require a firewall and explicit route design; this reference does not deploy either. The SQL private endpoint is linked to the workload VNet via private DNS. Hybrid DNS requires conditional forwarding through a resolver reachable from on-premises; that resolver is a prerequisite, not deployed here.
+The hub and spoke use non-overlapping ranges. Gateway transit permits the spoke to use the hub gateway when enabled. Peering alone is not a transit router. Optional internet egress inspection uses Azure Firewall and a default route; hybrid and east-west inspection are not implemented. The SQL private endpoint is linked to the workload VNet via private DNS. Hybrid DNS requires conditional forwarding through a resolver reachable from on-premises; an optional inbound resolver is implemented; source DNS forwarding remains external.
 
 ## CAF alignment
 Strategy: establish business outcomes and migration constraints. Plan: inventory, dependency graph, disposition and waves. Ready: establish subscription governance, network and identity foundations. Adopt: replicate, test, cut over and modernise. Govern, Secure and Manage are continuous disciplines rather than final phases.
 
-Platform management groups and subscriptions are assumed to exist. The Terraform root targets an existing workload subscription and creates resource groups, hub/spoke networking, optional VPN gateway, SQL private connectivity and logging. It is a migration foundation slice, not a full enterprise-scale landing zone.
+An independent landing-zone root models management groups and placement of existing subscriptions; the workload root remains a single-subscription lab. The Terraform root targets an existing workload subscription and creates resource groups, hub/spoke networking, optional VPN gateway, SQL private connectivity and logging. It is a migration foundation slice, not a full enterprise-scale landing zone.
 
 ## Decision boundaries
 Rehost the application initially if compatibility or time constraints preclude refactoring. Evaluate Azure SQL Database only after checking SQL Agent, cross-database queries, CLR, authentication and vendor support; use SQL Managed Instance or SQL VM where requirements demand it. No database migration is executed by Terraform. No real customer configuration is used.
