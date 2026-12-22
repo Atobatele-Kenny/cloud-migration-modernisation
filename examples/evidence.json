@@ -1,0 +1,46 @@
+{
+  "db": {
+    "inventory_verified": true,
+    "dependencies_verified": true,
+    "landing_zone_approved": true,
+    "network_tested": true,
+    "identity_tested": true,
+    "backup_restore_tested": true,
+    "replication_rehearsed": true,
+    "rollback_approved": true,
+    "owner_approved": true
+  },
+  "api": {
+    "inventory_verified": true,
+    "dependencies_verified": true,
+    "landing_zone_approved": true,
+    "network_tested": true,
+    "identity_tested": true,
+    "backup_restore_tested": true,
+    "replication_rehearsed": true,
+    "rollback_approved": true,
+    "owner_approved": true
+  },
+  "web": {
+    "inventory_verified": true,
+    "dependencies_verified": true,
+    "landing_zone_approved": true,
+    "network_tested": true,
+    "identity_tested": true,
+    "backup_restore_tested": true,
+    "replication_rehearsed": true,
+    "rollback_approved": true,
+    "owner_approved": true
+  },
+  "files": {
+    "inventory_verified": true,
+    "dependencies_verified": true,
+    "landing_zone_approved": true,
+    "network_tested": false,
+    "identity_tested": true,
+    "backup_restore_tested": true,
+    "replication_rehearsed": true,
+    "rollback_approved": true,
+    "owner_approved": true
+  }
+}
