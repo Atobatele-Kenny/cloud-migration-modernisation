@@ -3,3 +3,6 @@
 *.tfvars
 *.tfplan
 crash.log
+
+backend.generated.tf
+migration.json
