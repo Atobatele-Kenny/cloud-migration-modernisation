@@ -31,6 +31,8 @@ module "network" {
   hub_rg = azurerm_resource_group.platform.name
   spoke_rg = azurerm_resource_group.workload.name
   enable_gateway = var.enable_gateway
+  enable_inspection = var.enable_inspection
+  enable_hybrid_dns = var.enable_hybrid_dns
 }
 module "data" {
   source = "./modules/data"
@@ -39,6 +41,8 @@ module "data" {
   resource_group = azurerm_resource_group.workload.name
   subnet_id = module.network.endpoint_subnet_id
   vnet_id = module.network.spoke_id
+  hub_vnet_id = module.network.hub_id
+  enable_hybrid_dns = var.enable_hybrid_dns
   entra_admin_name = var.entra_admin_name
   entra_admin_object_id = var.entra_admin_object_id
   tenant_id = var.tenant_id
