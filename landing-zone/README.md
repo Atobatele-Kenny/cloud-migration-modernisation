@@ -1,0 +1,5 @@
+# Platform governance boundary
+
+This independent root illustrates a CAF-aligned management group hierarchy and placement of two existing subscriptions. It does not vend subscriptions or reproduce the complete Azure Landing Zone accelerator. Subscription movement can change inherited policies and RBAC; review current ancestry, exemptions, locks, permissions and policy effects before any plan or apply. Never use a production subscription to experiment.
+
+The workload Terraform root currently co-locates hub and spoke in one subscription for laboratory simplicity. It is not automatically wired to this hierarchy. A production implementation would place connectivity in its dedicated subscription, use aliased providers and separate state ownership, and delegate spoke provisioning to application teams. Platform policy, security and management subscriptions require separate design decisions. Use the official Azure Landing Zone accelerator for a full enterprise baseline rather than treating this sample as a replacement.
