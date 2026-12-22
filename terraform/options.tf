@@ -1,9 +1,9 @@
 variable "enable_inspection" {
-  type = bool
+  type    = bool
   default = false
 }
 variable "enable_hybrid_dns" {
-  type = bool
+  type    = bool
   default = false
 }
 output "hybrid_dns_inbound_ip" {

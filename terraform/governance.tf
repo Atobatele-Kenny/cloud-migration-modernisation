@@ -1,7 +1,7 @@
 resource "azurerm_policy_definition" "locations" {
-  name = "migration-approved-locations"
-  policy_type = "Custom"
-  mode = "Indexed"
+  name         = "migration-approved-locations"
+  policy_type  = "Custom"
+  mode         = "Indexed"
   display_name = "Audit resources outside approved migration regions"
   policy_rule = jsonencode({
     if = { allOf = [
@@ -11,7 +11,7 @@ resource "azurerm_policy_definition" "locations" {
   })
 }
 resource "azurerm_resource_group_policy_assignment" "locations" {
-  name = "migration-locations"
-  resource_group_id = azurerm_resource_group.workload.id
+  name                 = "migration-locations"
+  resource_group_id    = azurerm_resource_group.workload.id
   policy_definition_id = azurerm_policy_definition.locations.id
 }

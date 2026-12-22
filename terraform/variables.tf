@@ -3,16 +3,16 @@ variable "tenant_id" { type = string }
 variable "prefix" {
   type = string
   validation {
-    condition = can(regex("^[a-z][a-z0-9-]{5,23}$", var.prefix))
+    condition     = can(regex("^[a-z][a-z0-9-]{5,23}$", var.prefix))
     error_message = "Use 6–24 lowercase letters, digits or hyphens, starting with a letter."
   }
 }
 variable "location" {
-  type = string
+  type    = string
   default = "uksouth"
 }
 variable "enable_gateway" {
-  type = bool
+  type    = bool
   default = false
 }
 variable "entra_admin_name" { type = string }
