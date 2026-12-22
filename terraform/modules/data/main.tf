@@ -52,3 +52,5 @@ resource "azurerm_private_endpoint" "sql" {
   }
 }
 output "fqdn" { value = azurerm_mssql_server.target.fully_qualified_domain_name }
+
+output "database_id" { value = azurerm_mssql_database.target.id }
