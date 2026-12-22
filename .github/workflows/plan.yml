@@ -1,0 +1,51 @@
+name: Approved environment infrastructure plan
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: migration-workload-plan
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    environment: migration-plan
+    runs-on: ubuntu-latest
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_USE_AZUREAD: "true"
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_tenant_id: ${{ vars.AZURE_TENANT_ID }}
+      TF_VAR_prefix: ${{ vars.MIGRATION_PREFIX }}
+      TF_VAR_entra_admin_name: ${{ vars.ENTRA_ADMIN_NAME }}
+      TF_VAR_entra_admin_object_id: ${{ vars.ENTRA_ADMIN_OBJECT_ID }}
+      TF_VAR_audit_group_object_id: ${{ vars.AUDIT_GROUP_OBJECT_ID }}
+      STATE_ACCOUNT: ${{ vars.STATE_ACCOUNT }}
+      STATE_CONTAINER: ${{ vars.STATE_CONTAINER }}
+      TF_IN_AUTOMATION: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Initialise remote state
+        working-directory: terraform
+        run: |
+          test -n "$STATE_ACCOUNT" && test -n "$STATE_CONTAINER"
+          printf 'terraform { backend "azurerm" {} }\n' > backend.generated.tf
+          terraform init -input=false -backend-config="storage_account_name=$STATE_ACCOUNT" -backend-config="container_name=$STATE_CONTAINER" -backend-config="key=migration-workload.tfstate"
+      - name: Plan and inspect
+        working-directory: terraform
+        run: |
+          umask 077
+          trap 'rm -f migration.tfplan migration.json' EXIT
+          terraform plan -input=false -out=migration.tfplan
+          terraform show -json migration.tfplan > migration.json
+          python ../automation/check_plan.py migration.json
